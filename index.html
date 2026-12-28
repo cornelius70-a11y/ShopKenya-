@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKenya - Online Shopping</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
+header{background:white;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#f68b1e}
+.logo span{color:#222}
+.search{flex:1;min-width:180px;padding:13px;border:0;background:#eee;border-radius:25px}
+button{cursor:pointer;border:0;border-radius:6px;padding:11px;background:#f68b1e;color:white;font-weight:bold}
+nav{background:#333;padding:14px;display:flex;gap:25px;overflow:auto}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+.hero{margin:18px;padding:35px 20px;background:#8c101b;color:white;border-radius:12px}
+.hero h1{font-size:32px}
+.hero button{background:white;color:#8c101b}
+h2{margin:22px 15px}
+.categories{display:flex;gap:12px;overflow:auto;padding:12px}
+.categories button{background:white;color:#333;border:1px solid #ddd;white-space:nowrap}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+.card{background:white;border-radius:9px;overflow:hidden;padding-bottom:12px}
+.card img{width:100%;height:150px;object-fit:cover}
+.card h3{font-size:14px;padding:0 10px}
+.card p{padding:0 10px;font-weight:bold}
+.card button{margin-left:10px}
+footer{background:#292929;color:white;text-align:center;padding:30px;margin-top:25px}
+#cart{background:white;padding:15px;margin:15px;border-radius:10px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SHOP<span>KENYA</span> ⭐</div>
+<input class="search" id="search" placeholder="Search products...">
+<button onclick="showCart()">Cart 🛒 <span id="count">0</span></button>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#categories">Categories</a>
+<a href="#footer">Contact</a>
+</nav>
+
+<section class="hero">
+<h1>Welcome to ShopKenya!</h1>
+<p>Discover amazing products at affordable prices.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Shop Now →</button>
+</section>
+
+<h2 id="categories">Shop by category</h2>
+<div class="categories">
+<button onclick="filter('All')">All</button>
+<button onclick="filter('Electronics')">Electronics</button>
+<button onclick="filter('Fashion')">Fashion</button>
+<button onclick="filter('Home')">Home & Kitchen</button>
+</div>
+
+<h2 id="products">Popular products</h2>
+<div class="products" id="productList"></div>
+
+<div id="cart"></div>
+
+<footer id="footer">
+<h2>SHOPKENYA ⭐</h2>
+<p>Your trusted online shopping destination.</p>
+<p>© 2026 ShopKenya. All rights reserved.</p>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Wireless Headphones",price:2200,category:"Electronics",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+{id:2,name:"Smart Watch",price:3200,category:"Electronics",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+{id:3,name:"Casual Sneakers",price:2800,category:"Fashion",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{id:4,name:"Travel Backpack",price:1850,category:"Fashion",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"},
+{id:5,name:"Table Lamp",price:1200,category:"Home",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"},
+{id:6,name:"Electric Kettle",price:1450,category:"Home",image:"https://images.unsplash.com/photo-1594213114663-d94db9b1719b?w=500"}
+];
+
+let cart=[];
+let selected="All";
+
+function display(){
+const query=document.getElementById("search").value.toLowerCase();
+const filtered=products.filter(p=>
+(selected==="All"||p.category===selected)&&
+p.name.toLowerCase().includes(query)
+);
+document.getElementById("productList").innerHTML=filtered.map(p=>`
+<div class="card">
+<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3>
+<p>KSh ${p.price.toLocaleString()}</p>
+<button onclick="add(${p.id})">Add to cart</button>
+</div>`).join("");
+}
+
+function filter(category){
+selected=category;
+display();
+}
+
+function add(id){
+const product=products.find(p=>p.id===id);
+cart.push(product);
+document.getElementById("count").innerText=cart.length;
+alert("Product added to cart!");
+}
+
+function showCart(){
+const total=cart.reduce((sum,p)=>sum+p.price,0);
+document.getElementById("cart").innerHTML=`
+<h2>Your Shopping Cart</h2>
+${cart.map(p=>`<p>${p.name} - KSh ${p.price}</p>`).join("")}
+<h3>Total: KSh ${total.toLocaleString()}</h3>
+<button onclick="cart=[];showCart();document.getElementById('count').innerText=0">Clear Cart</button>
+`;
+document.getElementById("cart").scrollIntoView();
+}
+
+document.getElementById("search").addEventListener("input",display);
+display();
+</script>
+</body>
+</html>
